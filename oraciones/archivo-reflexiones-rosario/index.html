@@ -1,0 +1,44 @@
+---
+layout: pagina
+title: Archivo de reflexiones del Rosario
+permalink: /oraciones/archivo-reflexiones-rosario/
+description: Encuentra episodios del Rosario por fecha y misterios, con el tema de cada meditación y un enlace a su ficha y vídeo.
+---
+
+<p>Encuentra una selección de episodios del Rosario para volver a rezarlos. Cada entrada muestra la fecha y el tema de la meditación y enlaza a la ficha original, donde puedes reproducir el vídeo.</p>
+<p><a class="boton" href="{{ '/rosario/#/rezar' | relative_url }}">Abrir el Rosario guiado</a></p>
+
+<h2>Episodios por misterios</h2>
+{% assign grupos = 'gozosos,luminosos,dolorosos,gloriosos' | split: ',' %}
+{% assign episodios = site.posts | where: 'kind', 'video' | sort: 'date' | reverse %}
+<nav aria-label="Familias de misterios">
+  <ul>
+    {% for grupo in grupos %}
+      <li><a href="#{{ grupo }}">Misterios {{ grupo }}</a></li>
+    {% endfor %}
+  </ul>
+</nav>
+
+{% for grupo in grupos %}
+  {% assign entradas = site.data.archivo_reflexiones_rosario | where: 'misterios', grupo %}
+  <section id="{{ grupo }}" aria-labelledby="titulo-{{ grupo }}">
+    <h3 id="titulo-{{ grupo }}">Misterios {{ grupo }}</h3>
+    <ul>
+      {% for episodio in episodios %}
+        {% assign entrada = entradas | where: 'youtube_id', episodio.youtube_id | first %}
+        {% if entrada %}
+          <li>
+            <h4><a href="{{ episodio.url | relative_url }}">{{ entrada.tema | escape }}</a></h4>
+            <p><time datetime="{{ episodio.date | date: '%Y-%m-%d' }}">{{ episodio.date | date: '%d/%m/%Y' }}</time></p>
+            {% assign reflexion = entrada.reflexion_publica | default: '' | strip %}
+            {% if entrada.reflexion_publica_revisada == true and reflexion != '' %}
+              <p>{{ reflexion | escape | newline_to_br }}</p>
+            {% else %}
+              <p>Texto completo de la meditación aún no disponible. Puedes escucharla en el vídeo.</p>
+            {% endif %}
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </section>
+{% endfor %}
