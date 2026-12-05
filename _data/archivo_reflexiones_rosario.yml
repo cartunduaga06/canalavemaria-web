@@ -1,0 +1,17 @@
+# Selección editorial. Vincular solo vídeos largos publicados con ficha propia.
+# Si existe una reflexión aprobada para publicación, añadir a la entrada:
+# reflexion_publica_revisada: true
+# reflexion_publica: "Texto original y autorizado en texto plano."
+# No copiar comentarios, intenciones privadas ni guiones no aprobados.
+- youtube_id: "38K8pJotsSM"
+  misterios: dolorosos
+  tema: Misericordia para el cansancio
+- youtube_id: "AnhApHIsfRg"
+  misterios: luminosos
+  tema: Del silencio a la palabra vivida
+- youtube_id: "ppmVBPsVVRU"
+  misterios: gloriosos
+  tema: La vida que restaura y alimenta
+- youtube_id: "loemKsTfb6k"
+  misterios: gozosos
+  tema: La llamada en lo cotidiano
