@@ -33,8 +33,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid #f59e0b; outline-offs
 .nav a:hover, .nav .nav__activo { color: var(--blanco); background: #2563eb; }
 .nav a:hover { color: var(--blanco); background: #1d4ed8; }
 .social { display: flex; gap: .35rem; align-items: center; }
-.social a { display: grid; place-items: center; width: 28px; height: 28px; color: #2563eb; text-decoration: none; }
-.social a:hover { color: var(--dorado); }
+.social a { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid #dbe6f2; border-radius: 11px; background: #f6f9fd; color: #244d79; text-decoration: none; }
+.social a:hover { background: #e8f0fa; color: #173658; }
+.social a:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
 .hero { padding: 1.7rem 0 3.2rem; text-align: center; }
 .hero--tarjeta { background: linear-gradient(135deg, #dbeafeaa, #fff 55%, #fef3c766); }
 .hero__tarjeta { max-width: 865px; margin: auto; padding: 2.2rem; border: 2px solid #fcd34d; border-radius: 1rem; background: rgb(255 255 255 / .88); box-shadow: 0 20px 35px rgb(15 23 42 / .14); }
