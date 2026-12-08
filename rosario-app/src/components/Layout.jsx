@@ -1,21 +1,23 @@
 import React from 'react';
-import { Link, Outlet } from 'react-router-dom';
-import { Home, BookOpen, Heart, Settings } from 'lucide-react';
+import { Link, NavLink, Outlet } from 'react-router-dom';
+import { Home, BookOpen, Heart } from 'lucide-react';
+import logoAveMaria from '../assets/logo-ave-maria.webp?inline';
 
 const Layout = () => {
   return (
     <div className="app-wrapper">
       <header className="app-header">
-        <div className="container">
-          <nav className="nav-bar">
-            <a href="/" className="logo">
-              ✦ Ave María TV
+        <div className="rosario-header-inner">
+          <nav className="nav-bar" aria-label="Navegación principal">
+            <a href="/" className="rosario-brand" aria-label="Ave María TV, inicio del sitio">
+              <img src={logoAveMaria} alt="" width="42" height="42" />
+              <span><strong>Ave María TV</strong><small>Comunidad de Fe</small></span>
             </a>
             <div className="nav-links">
               <a href="/" className="nav-item">Inicio</a>
               <a href="/videos/" className="nav-item">Vídeos</a>
               <a href="/oraciones/" className="nav-item">Oraciones</a>
-              <a href="/rosario/" className="nav-item" aria-current="page">Rezar</a>
+              <NavLink to="/rezar" className="nav-item">Rezar</NavLink>
               <a href="/contacto/" className="nav-item">Contacto</a>
             </div>
           </nav>
@@ -56,39 +58,29 @@ const Layout = () => {
           min-height: 100vh;
         }
         .app-header {
-          background: var(--color-surface);
-          box-shadow: var(--shadow-sm);
-          padding: 1rem 0;
+          background: #fff;
+          border-bottom: 1px solid #dbe6f2;
           position: sticky;
           top: 0;
           z-index: 10;
         }
-        .nav-bar {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-        }
-        .logo {
-          font-family: var(--font-serif);
-          font-weight: bold;
-          font-size: 1.25rem;
-          color: var(--color-primary);
-          text-decoration: none;
-        }
-        .nav-links {
-          display: flex;
-          gap: 1rem;
-          align-items: center;
-        }
-        .nav-item {
-          color: var(--color-text-light);
-          text-decoration: none;
-          font-size: 0.9rem;
-          display: flex;
-          align-items: center;
-        }
-        .nav-item:hover {
-          color: var(--color-primary);
+        .rosario-header-inner { max-width: 1180px; margin: 0 auto; padding: .55rem 1rem; }
+        .nav-bar { display: flex; justify-content: space-between; align-items: center; gap: .65rem 1.5rem; }
+        .rosario-brand { display: inline-flex; align-items: center; gap: .65rem; color: #17315e; text-decoration: none; font-family: system-ui, sans-serif; flex: none; }
+        .rosario-brand img { display: block; border-radius: 50%; }
+        .rosario-brand strong, .rosario-brand small { display: block; line-height: 1.2; }
+        .rosario-brand small { color: #345a88; font-size: .7rem; }
+        .nav-links { display: flex; flex-wrap: wrap; gap: .2rem .35rem; align-items: center; }
+        .nav-item { display: inline-flex; align-items: center; min-height: 36px; padding: .35rem .6rem; color: #17315e; text-decoration: none; font-size: .9rem; border-radius: .35rem; }
+        .nav-item:hover { background: #eef4ff; }
+        .nav-item[aria-current=page], .nav-item[aria-current=page]:hover { color: #fff; background: #245cdb; }
+        .nav-item:focus-visible, .rosario-brand:focus-visible { outline: 2px solid #245cdb; outline-offset: 2px; }
+        @media (max-width: 560px) {
+          .nav-bar { align-items: flex-start; flex-direction: column; gap: .3rem; }
+          .rosario-header-inner { padding: .45rem .8rem; }
+          .rosario-brand img { width: 36px; height: 36px; }
+          .nav-links { gap: .1rem; }
+          .nav-item { padding: .2rem .42rem; font-size: .82rem; min-height: 34px; }
         }
         .admin-link {
           opacity: 0.4;
