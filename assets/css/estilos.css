@@ -23,7 +23,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #f59e0b; outline-offs
 .cabecera { background: rgb(255 255 255 / .95); border-bottom: 1px solid var(--azul-claro); position: sticky; top: 0; z-index: 5; backdrop-filter: blur(8px); }
 .cabecera__interior { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .marca { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; font-weight: 700; color: var(--azul-tinta); }
-.marca__icono { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: var(--blanco); background: linear-gradient(135deg, var(--azul), var(--azul-oscuro)); font-size: .9rem; }
+.marca__icono { display: block; flex: 0 0 46px; width: 46px; height: 46px; border-radius: 50%; object-fit: contain; }
 .marca__texto { display: grid; line-height: 1.1; }
 .marca__texto strong { font-size: 1rem; }
 .marca__texto small { color: #2563eb; font-size: .62rem; font-weight: 500; margin-top: .15rem; }
