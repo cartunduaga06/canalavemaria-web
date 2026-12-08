@@ -148,3 +148,25 @@ a:focus-visible, button:focus-visible { outline: 3px solid #f59e0b; outline-offs
 .santo__fuentes ul { padding-left: 1.2rem; }
 .santo__aviso { margin: 1.5rem 0; font-size: .85rem; color: var(--muted); }
 .santos-page .ultimos-videos__cuerpo p { margin: .5rem 0 0; font-size: .9rem; color: var(--muted); }
+
+/* Guía editorial: calendario semanal del Rosario. */
+.rosario-calendario {
+  width: 100%;
+  max-width: 38rem;
+  margin: 0 0 1.25rem;
+  border-collapse: collapse;
+}
+.rosario-calendario caption {
+  padding: .5rem 0;
+  font-weight: 600;
+  text-align: start;
+}
+.rosario-calendario th, .rosario-calendario td {
+  padding: .55rem .75rem;
+  border: 1px solid #8776a0;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.rosario-calendario thead th { background: #36254b; color: #fff; }
+.rosario-calendario a { display: inline-block; padding-block: .2rem; text-decoration: underline; }
+.rosario-dias { display: block; margin-top: .2rem; font: 600 1rem/1.4 system-ui, sans-serif; }
