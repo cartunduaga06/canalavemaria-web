@@ -1,0 +1,32 @@
+---
+title: "Santo Rosario de hoy – Dolorosos – martes 8 de diciembre · La prueba sostenida por la promesa"
+date: 2026-12-08 07:29:29 +0000
+kind: video
+youtube_id: G5iv0udWYTw
+image: https://i.ytimg.com/vi/G5iv0udWYTw/hqdefault.jpg
+passage: ""
+description: "Santo Rosario de hoy: Misterios Dolorosos (martes 8 de diciembre)."
+tags: ["santo rosario", "rosario", "rezar el rosario", "oración católica", "misterios dolorosos", "rosario martes 8 de diciembre", "evangelio Lucas 1:26-38", "la prueba sostenida por la promesa", "virgen de caacupe"]
+---
+{% raw %}Santo Rosario de hoy: Misterios Dolorosos (martes 8 de diciembre).
+
+El Evangelio de Lucas 1, 30-31 presenta el anuncio del ángel a María: tendrá un hijo y lo llamará Jesús. Este Rosario se ofrece por quienes afrontan noticias difíciles y por las personas que los sostienen. La Iglesia recuerda a la Virgen de Caacupe, a cuya intercesión se encomienda esta oración.
+
+Meditación de hoy: La prueba sostenida por la promesa.
+
+Evangelio del día: Lucas 1,26-38. Texto bíblico: Reina-Valera 1909 (dominio público), con ortografía actualizada.
+
+Los Misterios Dolorosos del Santo Rosario son cinco:
+1. La oración de Jesús en el huerto
+2. La flagelación
+3. La coronación de espinas
+4. Jesús con la cruz a cuestas
+5. La crucifixión y muerte de Jesús
+
+El Santo Rosario es una oración contemplativa de la Iglesia católica: con el Padre Nuestro, el Ave María y el Gloria recorremos la vida de Jesús y de María. Esta oración sigue el orden tradicional: Credo, una decena por cada misterio con sus oraciones, y la Salve al final. Puedes unirte desde casa, en el camino o antes de dormir; reza con calma y ofrece tus intenciones a Dios por intercesión de la Virgen María.
+
+Cada día de la semana se contemplan unos misterios distintos: gozosos (lunes y sábado), dolorosos (martes y viernes), gloriosos (miércoles y domingo) y luminosos (jueves). Hoy rezamos los Misterios Dolorosos, ofrecidos por tus necesidades, tu familia y la paz del mundo.
+
+Si esta oración te ayuda, suscríbete, deja tus intenciones en los comentarios y comparte el vídeo con quien lo necesite. Producción audiovisual: Canal Ave María. Contenido hecho con apoyo de herramientas de IA.
+
+\#SantoRosario #Catolico #Oracion{% endraw %}
