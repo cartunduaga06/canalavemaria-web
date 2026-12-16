@@ -3,7 +3,7 @@ layout: pagina
 title: Política de privacidad
 permalink: /privacidad/
 ---
-<p><small>Última actualización: 3 de diciembre de 2026</small></p>
+<p><small>Última actualización: 15 de diciembre de 2026</small></p>
 <h2>1. Quiénes somos</h2>
 <p>La aplicación "Canal Ave María" es una herramienta privada del propietario del canal de YouTube Ave María TV. Contacto: carlosandresproyectos@gmail.com.</p>
 <h2>2. Qué datos de Google usa</h2>
@@ -12,6 +12,10 @@ permalink: /privacidad/
 <p>Los permisos de publicación se usan para los videos que aprueba el propietario. Los informes de alcance se usan exclusivamente para que el propietario mida el rendimiento de sus videos y tome decisiones editoriales. No se usan para crear perfiles individuales ni para dirigir publicidad a espectadores.</p>
 <h2>4. Almacenamiento y seguridad</h2>
 <p>Las credenciales de acceso se guardan cifradas en el servidor privado del propietario. Los informes de alcance se guardan en una base de datos local en ese servidor. Los informes no se venden ni se publican.</p>
+<h3>Respaldo cifrado en Google Drive</h3>
+<p>La aplicación privada Ave Maria Backup utiliza la API de Google Drive exclusivamente para respaldar y recuperar los componentes técnicos del canal desde la cuenta de Drive autorizada por su propietario. Solicita el permiso <code>drive.file</code>, limitado a los archivos creados por la aplicación o puestos a su disposición. No solicita acceso general a los archivos de la cuenta.</p>
+<p>La conexión permite crear, consultar, verificar, recuperar y gestionar los archivos de respaldo y sus metadatos (nombre, tamaño, fechas e información de integridad). Los respaldos pueden contener configuraciones, bases de datos y registros operativos del canal. Se cifran antes de transferirse a Google Drive; la clave privada de recuperación permanece bajo custodia del propietario, fuera del servidor. Google Drive actúa como destino de almacenamiento de las copias cifradas. Estos datos no se venden, se publican ni se usan con fines publicitarios.</p>
+<p>El propietario puede descargar o eliminar los respaldos que administra la aplicación y revocar su acceso desde los permisos de su cuenta de Google. La revocación impide nuevas operaciones y los archivos ya almacenados se conservan en Drive hasta que el propietario decida retirarlos según sus necesidades de recuperación. Para consultas o solicitudes relacionadas con estos datos se utiliza el correo de contacto indicado arriba.</p>
 <h2>5. Conservación y revocación</h2>
 <p>El propietario puede revocar en cualquier momento el acceso en <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. La revocación impide nuevas consultas. Para solicitar la eliminación de los datos ya almacenados, puede escribir al correo de contacto anterior.</p>
 <h2>6. Política de datos de usuario de Google</h2>
@@ -19,3 +23,5 @@ permalink: /privacidad/
 <h2>7. Cambios</h2>
 <p>Esta política puede actualizarse; la fecha de arriba indica la última versión.</p>
 <hr><p><strong>English summary:</strong> This private tool uses separate permissions to upload approved videos to the channel owner's channel and to read its YouTube Reporting reach data. Reach reports contain channel and video identifiers, dates, impressions and impressions click-through rates, aggregated by video and day. They do not identify individual viewers. The reports are stored on the owner's private server for internal channel analysis and are not sold or published. Credentials are stored encrypted. The owner can revoke access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> and may request deletion of stored data by contacting carlosandresproyectos@gmail.com. Use of Google API data adheres to the Google API Services User Data Policy, including Limited Use requirements.</p>
+
+<p><strong>Backup service:</strong> Ave Maria Backup is a private recovery tool for the channel owner. It uses Google Drive's per-file permission (<code>drive.file</code>) to create, inspect, verify, restore and manage backup files and their metadata in the owner's authorized Drive. Backups may contain channel configurations, databases and operational records. Backups are encrypted before transfer; the private recovery key remains with the owner outside the server. Google Drive stores the encrypted copies. These data are not sold, published or used for advertising. The owner can download or delete backups and revoke access via their Google Account permissions. Revocation stops new operations; existing files remain until the owner removes them.</p>
