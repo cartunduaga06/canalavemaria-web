@@ -171,3 +171,25 @@ a:focus-visible, button:focus-visible { outline: 3px solid #f59e0b; outline-offs
 .rosario-calendario thead th { background: #36254b; color: #fff; }
 .rosario-calendario a { display: inline-block; padding-block: .2rem; text-decoration: underline; }
 .rosario-dias { display: block; margin-top: .2rem; font: 600 1rem/1.4 system-ui, sans-serif; }
+
+/* Recursos: tarjetas sin imagen. */
+.recurso-card__cuerpo h2 { margin: 0 0 .5rem; color: var(--azul-oscuro); font-family: var(--display); font-size: 1.3rem; line-height: 1.25; }
+.recurso-card__cuerpo h2 + p { font-size: 1rem; }
+.recurso-card__cuerpo .boton { margin-top: auto; }
+
+/* Novena gratuita: texto grande, pensado para lectura en el celular. */
+.novena-page { min-height: 65vh; padding: 2rem 0 4rem; background: var(--fondo); font-size: 1.2rem; }
+.novena-page .pagina-encabezado { margin-bottom: 1.5rem; }
+.novena-page .pagina-encabezado h1 { margin: 0; color: var(--azul-oscuro); font-family: var(--display); font-size: clamp(1.6rem, 4vw, 2.6rem); line-height: 1.25; text-wrap: balance; }
+.novena-page .pagina-encabezado h1 span { display: block; color: var(--azul); }
+.novena-grid { display: grid; gap: 1.25rem; max-width: 980px; margin: 0 auto; }
+.novena-card { display: grid; grid-template-columns: 34% 1fr; gap: 1.1rem; align-items: center; padding: 1.1rem; border-radius: var(--radio); background: var(--blanco); }
+.novena-card img { display: block; width: 100%; height: auto; }
+.novena-card h2 { margin: 0 0 .4rem; color: var(--azul-oscuro); font-family: var(--display); font-size: 1.45rem; line-height: 1.2; }
+.novena-card p { margin: 0 0 1rem; line-height: 1.45; }
+.novena-card .boton { min-height: 3.25rem; text-align: center; }
+.novena-card .novena-card__nota { margin: .9rem 0 0; color: var(--muted); font-size: 1rem; }
+.novena-canal { margin-top: 2rem; text-align: center; }
+.novena-canal p { margin: 0 0 1rem; }
+.novena-canal span { display: block; }
+@media (min-width: 900px) { .novena-grid { grid-template-columns: 1fr 1fr; } }
