@@ -22,7 +22,7 @@ El proyecto descargado incluye formularios que guardan nombres, correos y mensaj
 - Confirmar si la imagen de portada y las imágenes de santos pueden redistribuirse localmente; el ZIP de Horizons solo contiene sus URLs.
 - Completar Santos y Blog con el contenido definitivo; por ahora sus páginas incluyen `TODO:`.
 - Recursos ya no muestra el devocionario, el pack de imágenes, el curso ni la donación de la plantilla: no existían como producto. Volver a añadirlos solo con contenido y enlace de pago reales.
-- Novena (`/novena/`): confirmar la revisión de un sacerdote y la del portugués por un hablante nativo antes de publicarla.
+- Novena (`/novena/`): confirmar la revisión de un sacerdote y la del portugués por un hablante nativo antes de publicarla. El formulario de correo y sus condiciones están en `docs/NOVENA-CORREO.md`.
 - Confirmar correo, teléfono, WhatsApp y horario de atención. El formulario de Contacto no guarda ni envía datos hasta disponer de un medio de recepción autorizado.
 - Sustituir las tarjetas de Vídeos por los IDs reales del canal. El proyecto de Horizons incluía únicamente el ID de demostración `dQw4w9WgXcQ`, por lo que no se reproduce ni se incrusta.
 - Comparar capturas de Playwright en 390, 820 y 1440 px cuando esté disponible un navegador.
