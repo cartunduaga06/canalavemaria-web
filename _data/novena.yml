@@ -1,0 +1,34 @@
+# Formulario de /novena/. Mientras «accion» esté vacía, el formulario se ve pero no se puede enviar.
+# Antes de rellenarla: política de la lista de correo publicada y «responsable» confirmado (docs/NOVENA-CORREO.md).
+responsable: ""
+formularios:
+  - idioma: pt-BR
+    clave: pt
+    accion: ""
+    titulo: Em português
+    resumen: Nove dias para entregar a ela as suas preocupações. Grátis e com letra grande.
+    portada: /assets/novena/portada-pt.webp
+    alt: Capa da Novena a Nossa Senhora
+    correo: Seu e-mail
+    obligatoria: "Autorizo %R a usar meu e-mail para me enviar a novena. Sei que este dado pode revelar minhas convicções religiosas e que não sou obrigado a fornecê-lo."
+    opcional: "Quero receber também uma oração por semana e novidades do Ave María, incluindo produtos e assinaturas. Posso cancelar quando quiser."
+    opcional_nota: Opcional
+    boton: Receber a novena
+    pronto: Em breve
+    nota: PDF de 27 páginas, para ler no celular ou imprimir. Somente para maiores de 18 anos.
+    politica: Política de privacidade
+  - idioma: es
+    clave: es
+    accion: ""
+    titulo: En español
+    resumen: Nueve días para entregarle tus preocupaciones. Gratis y con letra grande.
+    portada: /assets/novena/portada-es.webp
+    alt: Portada de la Novena a la Virgen María
+    correo: Tu correo
+    obligatoria: "Autorizo a %R a usar mi correo para enviarme la novena. Sé que este dato puede revelar mis convicciones religiosas y que no estoy obligado a darlo."
+    opcional: "Quiero recibir también una oración semanal y novedades de Ave María, incluidos productos y membresías. Puedo darme de baja cuando quiera."
+    opcional_nota: Opcional
+    boton: Recibir la novena
+    pronto: Disponible pronto
+    nota: PDF de 27 páginas, para leer en el celular o imprimir. Solo para mayores de 18 años.
+    politica: Política de privacidad

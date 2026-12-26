@@ -112,6 +112,36 @@ class ValidateTests(unittest.TestCase):
         (nested / "embed.html").write_text("<iframe></iframe>", encoding="utf-8")
         self.assertEqual(self.run_validator()[0], 1)
 
+    def write_novena(self, accion="", responsable="", casilla=""):
+        (self.root / "_data").mkdir(exist_ok=True)
+        (self.root / "_data/novena.yml").write_text(f'responsable: "{responsable}"\nformularios:\n  - clave: es\n    accion: "{accion}"\n', encoding="utf-8")
+        (self.root / "_includes/novena-formulario.html").write_text(f'<input type="checkbox" name="A"{casilla}>', encoding="utf-8")
+
+    def test_novena_form_without_action_passes(self):
+        self.write_novena()
+        self.assertEqual(self.run_validator()[0], 0)
+
+    def test_novena_form_needs_owner_and_privacy_section(self):
+        accion = "https://abc123.sibforms.com/serve/MUIFAbc_-9"
+        self.write_novena(accion)
+        code, output = self.run_validator()
+        self.assertEqual(code, 1)
+        self.assertIn("falta el responsable", output)
+        self.assertIn("lista-de-correo", output)
+        self.write_novena(accion, "Nombre")
+        page = self.root / "privacidad/index.html"
+        page.write_text(page.read_text(encoding="utf-8") + '<h2 id="lista-de-correo">Lista</h2>', encoding="utf-8")
+        self.assertEqual(self.run_validator()[0], 0)
+
+    def test_novena_form_rejects_other_destinations_checked_boxes_and_public_pdf(self):
+        self.write_novena("https://example.com/serve/abc", "Nombre", " checked")
+        (self.root / "assets/novena").mkdir(parents=True, exist_ok=True)
+        (self.root / "assets/novena/novena-es.pdf").write_bytes(b"%PDF")
+        output = self.run_validator()[1]
+        self.assertIn("no es un formulario de Brevo", output)
+        self.assertIn("no pueden venir marcadas", output)
+        self.assertIn("no se publican en la web", output)
+
     def test_missing_bundle_fails_validation(self):
         with patch.object(validate, "ROOT", self.root), patch.object(
                 validate.subprocess, "run", side_effect=FileNotFoundError):

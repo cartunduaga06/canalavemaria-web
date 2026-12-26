@@ -1,0 +1,14 @@
+---
+layout: wide
+title: Novena a la Virgen María en PDF gratis, español y portugués
+description: "Recibe gratis en tu correo la Novena a la Virgen María en PDF con letra grande. Receba grátis a Novena a Nossa Senhora em português."
+permalink: /novena/
+---
+
+<section class="novena-page"><div class="contenedor">
+  <header class="pagina-encabezado"><h1>Novena a la Virgen María<span lang="pt-BR">Novena a Nossa Senhora</span></h1></header>
+  <div class="novena-grid">
+    {% for formulario in site.data.novena.formularios %}{% include novena-formulario.html datos=formulario %}{% endfor %}
+  </div>
+  <div class="novena-canal"><p>Reza con nosotros cada día. <span lang="pt-BR">Reze conosco todos os dias.</span></p><a class="boton boton--borde" href="https://www.youtube.com/@CanalAveMariaOficial">Canal Ave María en YouTube</a></div>
+</div></section>

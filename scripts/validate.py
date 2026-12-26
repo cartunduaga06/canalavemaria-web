@@ -43,6 +43,31 @@ def frontmatter(path):
     return {m.group(1): m.group(2).strip().strip("\"'") for m in re.finditer(r"^([A-Za-z_]+):\s*(.*)$", text[4:end], re.M)}
 
 
+def novena_errors(root):
+    """El formulario de /novena/ solo se conecta con Brevo y cuando la parte legal está lista."""
+    errors = []
+    form = root / "_includes/novena-formulario.html"
+    if form.exists():
+        for box in re.findall(r"<input[^>]*type=\"checkbox\"[^>]*>", form.read_text(encoding="utf-8")):
+            if re.search(r"\schecked\b", box): errors.append("formulario de la novena: las casillas no pueden venir marcadas")
+    if list((root / "assets").rglob("novena*.pdf")):
+        errors.append("assets: los PDF de la novena se envían por correo y no se publican en la web")
+    data = root / "_data/novena.yml"
+    if not data.exists(): return errors
+    text = data.read_text(encoding="utf-8")
+    actions = [value.strip().strip("\"'") for value in re.findall(r"(?m)^\s*accion:[ \t]*(.*)$", text)]
+    for action in filter(None, actions):
+        if not re.fullmatch(r"https://[a-z0-9-]+\.sibforms\.com/serve/[A-Za-z0-9_-]+", action):
+            errors.append("_data/novena.yml: accion no es un formulario de Brevo")
+    if any(actions):
+        if not re.search(r"(?m)^responsable:[ \t]*[\"']?[^\s\"']", text):
+            errors.append("_data/novena.yml: falta el responsable de los datos")
+        privacy = root / "privacidad/index.html"
+        if not privacy.exists() or 'id="lista-de-correo"' not in privacy.read_text(encoding="utf-8"):
+            errors.append("privacidad: falta la sección lista-de-correo")
+    return errors
+
+
 def main(root=None):
     root = Path(root).resolve() if root is not None else ROOT
     errors = []
@@ -132,6 +157,7 @@ def main(root=None):
         refs.feed(text)
         if refs.iframe: errors.append(f"{rel}: contiene <iframe literal")
         if refs.external_script: errors.append(f"{rel}: contiene script externo")
+    errors.extend(novena_errors(root))
     if warnings:
         print("AVISO: archivos publicados con TODO: " + ", ".join(sorted(warnings)))
     if errors:
