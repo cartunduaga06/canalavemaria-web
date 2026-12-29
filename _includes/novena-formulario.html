@@ -1,0 +1,20 @@
+{% assign f = include.datos %}{% assign responsable = site.data.novena.responsable %}{% if responsable == "" %}{% assign responsable = "Canal Ave María" %}{% endif %}
+<article class="novena-card" lang="{{ f.idioma }}" aria-labelledby="novena-{{ f.clave }}">
+  <img src="{{ f.portada | relative_url }}" width="520" height="739" alt="{{ f.alt }}">
+  <div>
+    <h2 id="novena-{{ f.clave }}">{{ f.titulo }}</h2>
+    <p>{{ f.resumen }}</p>
+  </div>
+  <form class="novena-form" method="post"{% if f.accion != "" %} action="{{ f.accion }}"{% endif %}>
+    <fieldset{% if f.accion == "" %} disabled{% endif %}>
+      <label class="novena-form__correo" for="correo-{{ f.clave }}">{{ f.correo }}</label>
+      <input id="correo-{{ f.clave }}" type="email" name="EMAIL" autocomplete="email" inputmode="email" maxlength="254" required>
+      <label class="novena-form__casilla"><input type="checkbox" name="ACEPTA_NOVENA" value="1" required><span>{{ f.obligatoria | replace: "%R", responsable }}</span></label>
+      <label class="novena-form__casilla"><input type="checkbox" name="ACEPTA_NOVEDADES" value="1"><span><strong>{{ f.opcional_nota }}.</strong> {{ f.opcional }}</span></label>
+      <div class="novena-form__trampa" aria-hidden="true"><input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off"></div>
+      <input type="hidden" name="locale" value="{{ f.clave }}">
+      <button class="boton boton--azul" type="submit">{% if f.accion == "" %}{{ f.pronto }}{% else %}{{ f.boton }}{% endif %}</button>
+    </fieldset>
+    <p class="novena-card__nota">{{ f.nota }} <a href="{{ '/privacidad/' | relative_url }}">{{ f.politica }}</a>.</p>
+  </form>
+</article>

@@ -171,3 +171,38 @@ a:focus-visible, button:focus-visible { outline: 3px solid #f59e0b; outline-offs
 .rosario-calendario thead th { background: #36254b; color: #fff; }
 .rosario-calendario a { display: inline-block; padding-block: .2rem; text-decoration: underline; }
 .rosario-dias { display: block; margin-top: .2rem; font: 600 1rem/1.4 system-ui, sans-serif; }
+
+/* Recursos: tarjetas sin imagen. */
+.recurso-card__cuerpo h2 { margin: 0 0 .5rem; color: var(--azul-oscuro); font-family: var(--display); font-size: 1.3rem; line-height: 1.25; }
+.recurso-card__cuerpo h2 + p { font-size: 1rem; }
+.recurso-card__cuerpo .boton { margin-top: auto; }
+
+/* Novena gratuita: texto grande, pensado para lectura en el celular. */
+.novena-page { min-height: 65vh; padding: 2rem 0 4rem; background: var(--fondo); font-size: 1.2rem; }
+.novena-page .pagina-encabezado { margin-bottom: 1.5rem; }
+.novena-page .pagina-encabezado h1 { margin: 0; color: var(--azul-oscuro); font-family: var(--display); font-size: clamp(1.6rem, 4vw, 2.6rem); line-height: 1.25; text-wrap: balance; }
+.novena-page .pagina-encabezado h1 span { display: block; color: var(--azul); }
+.novena-grid { display: grid; gap: 1.25rem; max-width: 980px; margin: 0 auto; }
+.novena-card { display: grid; grid-template-columns: 34% 1fr; gap: 1.1rem; align-items: center; padding: 1.1rem; border-radius: var(--radio); background: var(--blanco); }
+.novena-card img { display: block; width: 100%; height: auto; }
+.novena-card h2 { margin: 0 0 .4rem; color: var(--azul-oscuro); font-family: var(--display); font-size: 1.45rem; line-height: 1.2; }
+.novena-card p { margin: 0 0 1rem; line-height: 1.45; }
+.novena-card .boton { min-height: 3.25rem; text-align: center; }
+.novena-card .novena-card__nota { margin: .9rem 0 0; color: var(--muted); font-size: 1rem; }
+.novena-card > .novena-form { grid-column: 1 / -1; }
+.novena-form fieldset { display: grid; gap: .9rem; margin: 0; padding: 0; border: 0; min-width: 0; }
+.novena-form__correo { margin-bottom: -.6rem; font-weight: 700; }
+.novena-form input[type="email"] { width: 100%; min-height: 3.25rem; padding: .6rem .8rem; border: 2px solid #64748b; border-radius: .7rem; background: var(--blanco); color: var(--texto); font: inherit; }
+.novena-form__casilla { display: grid; grid-template-columns: 1.6rem 1fr; gap: .7rem; align-items: start; font-size: 1.05rem; line-height: 1.4; }
+.novena-form__casilla input { width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--azul); }
+.novena-form input:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
+.novena-form button { width: 100%; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.novena-form fieldset[disabled] button { background: #4b5563; cursor: not-allowed; }
+.novena-form__trampa { position: absolute; left: -9999px; }
+.novena-aviso { max-width: 640px; margin: 0 auto; padding: 1.4rem; border-radius: var(--radio); background: var(--blanco); }
+.novena-aviso p { margin: 0; line-height: 1.5; }
+.novena-aviso p + p { margin-top: 1.2rem; padding-top: 1.2rem; border-top: 1px solid var(--azul-claro); }
+.novena-canal { margin-top: 2rem; text-align: center; }
+.novena-canal p { margin: 0 0 1rem; }
+.novena-canal span { display: block; }
+@media (min-width: 900px) { .novena-grid { grid-template-columns: 1fr 1fr; } }
