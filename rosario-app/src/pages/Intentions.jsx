@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../contexts/AuthContext';
+import { db } from '../config/firebase';
 import { createIntention, getIntentions, getUserIntentions, prayForIntention, deleteIntention } from '../services/intentionsService';
-import { Heart, Plus, User, LogIn, MessageCircle, Share2, HandHeart, Trash2 } from 'lucide-react';
+import { Heart, Plus, User, LogIn, HandHeart } from 'lucide-react';
 
 const CATEGORIES = [
   { value: 'salud', label: 'Salud' },
@@ -12,150 +13,116 @@ const CATEGORIES = [
   { value: 'agradecimiento', label: 'Agradecimiento' },
   { value: 'otros', label: 'Otros' }
 ];
+const ESTADOS = { pendiente: 'En revisión', aprobada: 'Publicada', rechazada: 'No publicada' };
+const primerNombre = (user) => (user.displayName || '').trim().split(/\s+/)[0].slice(0, 40);
 
 const Intentions = () => {
-  const { user, signInWithGoogle, loading: authLoading } = useAuth();
+  const { user, signInWithGoogle, signOut, loading: authLoading, error: authError } = useAuth();
   const [activeTab, setActiveTab] = useState('community'); // 'community' | 'mine'
   const [feed, setFeed] = useState([]);
-  const [myIntentions, setMyIntentions] = useState([]);
-  const [loadingData, setLoadingData] = useState(false);
+  const [mine, setMine] = useState([]);
+  const [loadingData, setLoadingData] = useState(Boolean(db));
+  const [mensaje, setMensaje] = useState(null); // { texto, error }
+  const [rezadas, setRezadas] = useState([]);
 
-  // Form State
-  const [newText, setNewText] = useState('');
-  const [category, setCategory] = useState('otros');
-  const [isAnonymous, setIsAnonymous] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [texto, setTexto] = useState('');
+  const [categoria, setCategoria] = useState('otros');
+  const [conNombre, setConNombre] = useState(false);
+  const [acepto, setAcepto] = useState(false);
+  const [enviando, setEnviando] = useState(false);
 
-  // Load data
-  useEffect(() => {
-    loadFeed();
-  }, []);
+  const falla = (textoError) => (e) => { console.error(e); setMensaje({ texto: textoError, error: true }); };
 
-  useEffect(() => {
-    if (user && activeTab === 'mine') {
-      loadMyIntentions();
-    }
-  }, [user, activeTab]);
-
-  const loadFeed = async () => {
-    setLoadingData(true);
+  const cargar = useCallback(async () => {
+    if (!db) return;
     try {
-      const data = await getIntentions();
-      setFeed(data);
-    } catch (error) {
-      console.error(error);
-      if (error.message && error.message.includes('index')) {
-        alert("Falta índice en Firebase. Abre la consola (F12) y haz clic en el link del error.");
-      } else {
-        // Only alert if it's not a permissions error (we know that works now) 
-        // or just silent log? let's alert to be safe
-        console.error("Error loading feed:", error);
-      }
+      setFeed(await getIntentions());
+      setMine(user ? await getUserIntentions(user.uid) : []);
+    } catch (e) {
+      falla('No pudimos cargar las intenciones. Inténtalo de nuevo en un momento.')(e);
     } finally {
       setLoadingData(false);
     }
-  };
+  }, [user]);
 
-  const loadMyIntentions = async () => {
-    if (!user) return;
-    setLoadingData(true);
-    try {
-      const data = await getUserIntentions(user.uid);
-      setMyIntentions(data);
-    } catch (error) {
-      console.error(error);
-      if (error.message && error.message.includes('index')) {
-        alert("Falta índice en Firebase (Mis Intenciones). Abre la consola (F12) y haz clic en el link.");
-      } else {
-        alert("Error cargando mis intenciones: " + error.message);
-      }
-    } finally {
-      setLoadingData(false);
-    }
-  };
-
-  const handleDelete = async (intentionId) => {
-    if (!confirm("¿Estás seguro de que quieres eliminar esta intención?")) return;
-    try {
-      await deleteIntention(intentionId, user.uid);
-      loadFeed();
-      loadMyIntentions();
-    } catch (error) {
-      alert("Error al eliminar: " + error.message);
-    }
-  };
+  useEffect(() => { cargar(); }, [cargar]);
 
   const handleCreate = async (e) => {
     e.preventDefault();
-    if (!user || !newText.trim()) return;
-
-    setIsSubmitting(true);
+    if (!texto.trim() || !acepto) return;
+    setEnviando(true);
+    setMensaje(null);
     try {
-      await createIntention(user.uid, {
-        text: newText,
-        category,
-        authorName: isAnonymous ? 'Anónimo' : (user.displayName || 'Usuario'),
-        privacy: 'PUBLIC'
-      });
-      setNewText('');
-      loadFeed(); // Refresh feed
-      if (activeTab === 'mine') loadMyIntentions();
-      alert('Intención publicada con éxito');
-    } catch (error) {
-      console.error(error);
-      alert('Error al publicar: ' + error.message);
+      await createIntention(user.uid, { texto: texto.trim(), categoria, nombre: conNombre ? primerNombre(user) : '' });
+      setTexto('');
+      setAcepto(false);
+      setMensaje({ texto: 'Recibimos tu intención. La revisaremos antes de publicarla.' });
+      setActiveTab('mine');
+      await cargar();
+    } catch (err) {
+      falla(err.code === 'permission-denied'
+        ? 'Puedes compartir una intención al día. Vuelve mañana, por favor.'
+        : 'No pudimos enviar tu intención. Inténtalo de nuevo.')(err);
     } finally {
-      setIsSubmitting(false);
+      setEnviando(false);
     }
   };
 
-  const handlePray = async (intentionId) => {
-    if (!user) {
-      alert('Debes iniciar sesión para marcar que rezaste.');
-      return;
-    }
+  const handleDelete = async (item) => {
+    setMensaje(null);
     try {
-      await prayForIntention(intentionId, user.uid);
-      // Optimistic update
-      setFeed(prev => prev.map(item =>
-        item.id === intentionId
-          ? { ...item, prayersCount: (item.prayersCount || 0) + 1 }
-          : item
-      ));
-    } catch (error) {
-      if (error.message.includes("Ya rezaste")) {
-        alert("Ya has marcado tu oración por esta intención.");
-      }
+      await deleteIntention(item);
+      setMensaje({ texto: 'Retiramos tu intención.' });
+      await cargar();
+    } catch (e) {
+      falla('No pudimos retirar tu intención. Inténtalo de nuevo.')(e);
+    }
+  };
+
+  const handlePray = async (id) => {
+    if (!user) return setMensaje({ texto: 'Entra con Google para decir que rezaste por esta intención.' });
+    setMensaje(null);
+    try {
+      await prayForIntention(id, user.uid);
+      setFeed((prev) => prev.map((x) => (x.id === id ? { ...x, rezos: x.rezos + 1 } : x)));
+      setRezadas((prev) => [...prev, id]);
+    } catch (e) {
+      if (e.code !== 'permission-denied') return falla('No pudimos guardar tu oración. Inténtalo de nuevo.')(e);
+      setRezadas((prev) => [...prev, id]);
+      setMensaje({ texto: 'Ya habías rezado por esta intención. ¡Gracias!' });
     }
   };
 
   if (authLoading) return <div className="p-8 text-center">Cargando...</div>;
 
+  const verMias = user && activeTab === 'mine';
+  const items = verMias ? mine : feed;
+
   return (
     <div className="community-container">
-      {/* Header */}
       <div className="community-header">
         <h2>Comunidad de Oración</h2>
         <div className="tabs">
-          <button
-            className={`tab ${activeTab === 'community' ? 'active' : ''}`}
-            onClick={() => setActiveTab('community')}
-          >
-            Comunidad
-          </button>
+          <button className={`tab ${verMias ? '' : 'active'}`} onClick={() => setActiveTab('community')}>Comunidad</button>
           {user && (
-            <button
-              className={`tab ${activeTab === 'mine' ? 'active' : ''}`}
-              onClick={() => setActiveTab('mine')}
-            >
-              Mis Intenciones
-            </button>
+            <button className={`tab ${verMias ? 'active' : ''}`} onClick={() => setActiveTab('mine')}>Mis Intenciones</button>
           )}
         </div>
       </div>
 
-      {/* Auth Wall / Form */}
-      {!user ? (
+      {(mensaje || authError) && (
+        <p className={`mensaje ${mensaje && !mensaje.error ? '' : 'error'}`} role="status">
+          {mensaje ? mensaje.texto : 'No pudimos entrar con Google. Inténtalo de nuevo.'}
+        </p>
+      )}
+
+      {!db ? (
+        <div className="auth-card card">
+          <Heart size={48} className="auth-icon" />
+          <h3>Muy pronto</h3>
+          <p>Estamos preparando este espacio para compartir intenciones y rezar unos por otros.</p>
+        </div>
+      ) : !user ? (
         <div className="auth-card card">
           <Heart size={48} className="auth-icon" />
           <h3>Únete a la Comunidad</h3>
@@ -166,84 +133,71 @@ const Intentions = () => {
         </div>
       ) : (
         <div className="create-card card">
-          <h3>Publicar Intención</h3>
+          <h3>Compartir una intención</h3>
           <form onSubmit={handleCreate}>
             <textarea
-              value={newText}
-              onChange={(e) => setNewText(e.target.value)}
+              value={texto}
+              onChange={(e) => setTexto(e.target.value)}
               placeholder="¿Por qué o por quién deseas pedir oración hoy?"
+              aria-label="Tu intención"
               rows={3}
+              maxLength={500}
+              required
               className="intention-input"
             />
+            <p className="aviso">Cualquiera podrá leerla. No escribas apellidos, teléfonos ni datos de otras personas.</p>
+            <label className="checkbox-label">
+              <input type="checkbox" checked={conNombre} onChange={(e) => setConNombre(e.target.checked)} />
+              Mostrar mi nombre ({primerNombre(user) || 'sin nombre'}). Si no lo marcas, sale como «Anónimo».
+            </label>
+            <label className="checkbox-label">
+              <input type="checkbox" checked={acepto} onChange={(e) => setAcepto(e.target.checked)} required />
+              <span>Soy mayor de 18 años y autorizo al Canal Ave María a revisar mi intención y publicarla aquí. Leí la <a href="/privacidad/">política de privacidad</a>.</span>
+            </label>
             <div className="form-footer">
-              <select
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}
-                className="category-select"
-              >
-                {CATEGORIES.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}
+              <select value={categoria} onChange={(e) => setCategoria(e.target.value)} className="category-select" aria-label="Tema">
+                {CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
               </select>
-
-              <label className="checkbox-label">
-                <input
-                  type="checkbox"
-                  checked={isAnonymous}
-                  onChange={(e) => setIsAnonymous(e.target.checked)}
-                />
-                Anónimo
-              </label>
-
-              <button type="submit" disabled={isSubmitting} className="btn btn-primary">
-                {isSubmitting ? 'Publicando...' : <><Plus size={18} /> Publicar</>}
+              <button type="submit" disabled={enviando} className="btn btn-primary">
+                {enviando ? 'Enviando...' : <><Plus size={18} /> Enviar</>}
               </button>
             </div>
           </form>
         </div>
       )}
 
-      {/* Feed */}
-      <div className="feed-list">
-        {loadingData ? (
-          <p className="text-center">Cargando intenciones...</p>
-        ) : (
-          (activeTab === 'community' ? feed : myIntentions).map(item => (
+      {db && (
+        <div className="feed-list">
+          {loadingData ? <p className="text-center">Cargando intenciones...</p> : items.map((item) => (
             <div key={item.id} className="intention-card card">
               <div className="card-top">
-                <span className="cat-badge">{CATEGORIES.find(c => c.value === item.category)?.label || item.category}</span>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span className="date">{item.createdAt?.seconds ? new Date(item.createdAt.seconds * 1000).toLocaleDateString() : 'Reciente'}</span>
-                  {user && item.userId === user.uid && (
-                    <button
-                      onClick={() => handleDelete(item.id)}
-                      style={{ background: 'none', border: 'none', color: '#ef4444', cursor: 'pointer', padding: '4px' }}
-                      title="Eliminar"
-                    >
-                      <Trash2 size={16} />
-                    </button>
-                  )}
-                </div>
+                <span className="cat-badge">{CATEGORIES.find((c) => c.value === item.categoria)?.label || item.categoria}</span>
+                <span className="date">{item.creada.toDate().toLocaleDateString('es')}</span>
               </div>
-              <p className="intention-body">{item.text}</p>
+              <p className="intention-body">{item.texto}</p>
               <div className="card-footer">
-                <span className="author">
-                  <User size={14} /> {item.authorName}
-                </span>
-                <button
-                  className="pray-btn"
-                  onClick={() => handlePray(item.id)}
-                  title="Marcar que recé por esta intención"
-                >
-                  <HandHeart size={18} />
-                  <span>{item.prayersCount || 0} oraciones</span>
-                </button>
+                <span className="author"><User size={14} /> {item.nombre || 'Anónimo'}</span>
+                {verMias ? (
+                  <span className="author">
+                    {ESTADOS[item.estado]}
+                    <button className="quitar" onClick={() => handleDelete(item)}>Retirar</button>
+                  </span>
+                ) : (
+                  <button className="pray-btn" onClick={() => handlePray(item.id)} disabled={rezadas.includes(item.id)}>
+                    <HandHeart size={18} />
+                    <span>{rezadas.includes(item.id) ? 'Rezaste' : 'Recé por ti'} · {item.rezos}</span>
+                  </button>
+                )}
               </div>
             </div>
-          ))
-        )}
-        {!loadingData && feed.length === 0 && (
-          <p className="text-center text-muted">Aún no hay intenciones. ¡Sé el primero!</p>
-        )}
-      </div>
+          ))}
+          {!loadingData && items.length === 0 && (
+            <p className="text-center text-muted">{verMias ? 'Todavía no has compartido intenciones.' : 'Aún no hay intenciones. ¡Sé el primero!'}</p>
+          )}
+        </div>
+      )}
+
+      {user && <p className="text-center"><button className="quitar" onClick={signOut}>Salir de mi cuenta</button></p>}
 
       <style>{`
                 .community-container {
@@ -380,6 +334,14 @@ const Intentions = () => {
                     background: var(--color-primary);
                     color: white;
                 }
+                .checkbox-label input { flex: none; }
+                .create-card .checkbox-label { margin-bottom: 0.75rem; }
+                .aviso { font-size: 0.9rem; color: var(--color-text-light); margin: 0 0 1rem; }
+                .mensaje { padding: 0.75rem 1rem; border-radius: 8px; background: #eef4ff; color: var(--color-text); }
+                .mensaje.error { background: #fdecea; color: #8a1c12; }
+                .intention-body { white-space: pre-wrap; overflow-wrap: anywhere; }
+                .pray-btn:disabled { cursor: default; opacity: 0.7; }
+                .quitar { background: none; border: none; color: #b91c1c; cursor: pointer; font: inherit; text-decoration: underline; }
             `}</style>
     </div>
   );

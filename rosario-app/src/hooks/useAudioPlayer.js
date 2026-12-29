@@ -72,7 +72,12 @@ export const useAudioPlayer = () => {
     }, []);
 
     // Load audio catalog from Firestore
+    // El proyecto de Firebase del portal no guarda audios: sin esta variable se usa la biblioteca local.
     useEffect(() => {
+        if (import.meta.env.VITE_AUDIOS_REMOTOS !== 'true') {
+            setCatalogLoading(false);
+            return;
+        }
         const loadCatalog = async () => {
             try {
                 setCatalogLoading(true);

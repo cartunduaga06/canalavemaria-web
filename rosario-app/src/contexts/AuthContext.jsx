@@ -25,7 +25,6 @@ export const AuthProvider = ({ children }) => {
         }
         // Subscribe to auth state changes
         const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
-            console.log("Auth state changed:", firebaseUser?.email);
             setUser(firebaseUser);
             setLoading(false);
         });
