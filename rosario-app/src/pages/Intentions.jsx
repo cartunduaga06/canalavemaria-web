@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
+import { db } from '../config/firebase';
 import { createIntention, getIntentions, getUserIntentions, prayForIntention, deleteIntention } from '../services/intentionsService';
 import { Heart, Plus, User, LogIn, MessageCircle, Share2, HandHeart, Trash2 } from 'lucide-react';
 
@@ -38,6 +39,7 @@ const Intentions = () => {
   }, [user, activeTab]);
 
   const loadFeed = async () => {
+    if (!db) return;
     setLoadingData(true);
     try {
       const data = await getIntentions();
@@ -128,6 +130,20 @@ const Intentions = () => {
       }
     }
   };
+
+  // Sin Firebase configurado la comunidad aún no está abierta: se anuncia en vez de mostrar un botón que no responde.
+  if (!db) {
+    return (
+      <div className="card text-center" style={{ maxWidth: '600px', margin: '0 auto', padding: '2rem' }}>
+        <Heart size={48} style={{ color: 'var(--color-primary)' }} />
+        <h2>Comunidad de Oración</h2>
+        <p><strong>Próximamente</strong></p>
+        <p>Estamos preparando este espacio para compartir intenciones y rezar unos por otros, bajo el manto de María.</p>
+        <a className="btn btn-primary mt-4" href="https://www.youtube.com/@CanalAveMariaOficial">Síguenos en YouTube</a>
+        <p style={{ fontSize: '0.9rem', color: 'var(--color-text-light)' }}>Allí contaremos cuándo abre.</p>
+      </div>
+    );
+  }
 
   if (authLoading) return <div className="p-8 text-center">Cargando...</div>;
 
