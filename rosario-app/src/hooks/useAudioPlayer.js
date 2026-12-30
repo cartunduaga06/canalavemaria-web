@@ -18,6 +18,7 @@ export const useAudioPlayer = () => {
 
     // Callback ref to notify when audio ends
     const onEndedRef = useRef(null);
+    const onErrorRef = useRef(null);
 
     // Initialize audio element
     useEffect(() => {
@@ -45,6 +46,7 @@ export const useAudioPlayer = () => {
             setIsLoading(false);
             setHasError(true);
             console.error('Audio failed to load:', e);
+            if (onErrorRef.current) onErrorRef.current();
             // In auto-mode, we might want to auto-advance even on error after a delay
             // But for now, we leave it to manual intervention or smart error handling in the consumer
         };
@@ -134,8 +136,9 @@ export const useAudioPlayer = () => {
     }, [audioCatalog]);
 
     // Play prayer audio
-    const playPrayerAudio = useCallback((prayerId, onEnded = null) => {
+    const playPrayerAudio = useCallback((prayerId, onEnded = null, onError = null) => {
         onEndedRef.current = onEnded; // Register callback
+        onErrorRef.current = onError;
 
         const audioData = getAudioByPrayerId(prayerId);
         if (!audioData) {
@@ -196,6 +199,7 @@ export const useAudioPlayer = () => {
 
     const stop = useCallback(() => {
         onEndedRef.current = null; // Clear callback on stop
+        onErrorRef.current = null;
         if (audioRef.current) {
             audioRef.current.pause();
             audioRef.current.currentTime = 0;

@@ -97,3 +97,4 @@ button {
 .mb-4 { margin-bottom: 1rem; }
 .flex-center { display: flex; justify-content: center; align-items: center; }
 .w-full { width: 100%; }
+.install-steps { margin-top: .5rem; font-size: .9rem; }

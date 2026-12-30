@@ -1,6 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Play, BookOpen, HelpCircle } from 'lucide-react';
+import InstallApp from '../components/InstallApp';
+import { getMysteryNameForDay } from '../utils/rosaryUtils';
 
 const Home = () => {
     return (
@@ -12,7 +14,7 @@ const Home = () => {
                 <div className="cta-group">
                     <Link to="/rezar" className="btn btn-primary w-full">
                         <Play size={20} fill="currentColor" />
-                        Rezar Rosario ahora
+                        Rezar los {getMysteryNameForDay()} de hoy
                     </Link>
 
                     <Link to="/guia" className="btn btn-secondary w-full">
@@ -24,6 +26,8 @@ const Home = () => {
                         <BookOpen size={20} />
                         Oraciones básicas
                     </Link>
+
+                    <InstallApp />
                 </div>
             </section>
 
