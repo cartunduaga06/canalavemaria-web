@@ -171,3 +171,18 @@ a:focus-visible, button:focus-visible { outline: 3px solid #f59e0b; outline-offs
 .rosario-calendario thead th { background: #36254b; color: #fff; }
 .rosario-calendario a { display: inline-block; padding-block: .2rem; text-decoration: underline; }
 .rosario-dias { display: block; margin-top: .2rem; font: 600 1rem/1.4 system-ui, sans-serif; }
+
+/* Invitación a la comunidad (portada). */
+.comunidad { padding: 0 0 3.5rem; background: linear-gradient(135deg, #fffbeb, #fff); }
+.hero--tarjeta + .comunidad { padding-top: 1rem; }
+.comunidad__tarjeta { max-width: 865px; margin: auto; padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: var(--radio); background: linear-gradient(135deg, var(--azul-oscuro), var(--azul)); color: var(--blanco); text-align: center; box-shadow: var(--sombra); }
+.comunidad__etiqueta { display: inline-block; margin: 0 0 .9rem; border-radius: 999px; padding: .3rem .9rem; background: var(--dorado-claro); color: #92400e; font-size: .85rem; font-weight: 700; }
+.comunidad h2 { margin: 0 0 .6rem; font-family: var(--display); font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1.2; }
+.comunidad__texto { max-width: 36rem; margin: 0 auto 1.5rem; color: var(--azul-claro); }
+.comunidad__lista { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 1.75rem; padding: 0; list-style: none; }
+.comunidad__lista li { border: 1px solid rgb(219 234 254 / .3); border-radius: .75rem; padding: 1rem; color: var(--azul-claro); font-size: .92rem; }
+.comunidad__lista strong { display: block; margin-bottom: .2rem; color: var(--blanco); font-size: 1rem; }
+.comunidad__boton, .comunidad__boton:hover { background: var(--dorado-claro); color: var(--azul-oscuro); box-shadow: none; }
+.comunidad__boton:hover { background: var(--blanco); }
+.comunidad__nota { margin: .7rem 0 0; color: var(--azul-claro); font-size: .85rem; }
+@media (max-width: 700px) { .comunidad__lista { grid-template-columns: 1fr; } }
