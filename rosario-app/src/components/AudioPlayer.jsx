@@ -35,7 +35,7 @@ const AudioPlayer = ({
     if (hasError) {
         return (
             <div className="audio-player error">
-                <span className="error-message">⚠️ Audio no disponible. Usando voz sintética.</span>
+                <span className="error-message">⚠️ Audio no disponible. Puedes seguir leyendo el texto.</span>
             </div>
         );
     }

@@ -3,6 +3,9 @@ import { useRosary } from '../hooks/useRosary';
 import { useAudioPlayer } from '../hooks/useAudioPlayer';
 import { useBackgroundMusic } from '../hooks/useBackgroundMusic';
 import AudioPlayer from '../components/AudioPlayer';
+import ShareRosary from '../components/ShareRosary';
+import InstallApp from '../components/InstallApp';
+import { useWakeLock } from '../hooks/useWakeLock';
 import { ChevronRight, ChevronLeft, BookOpen, Play, Pause, Square, Headphones, Music } from 'lucide-react';
 import mysteriesData from '../data/mysteries.json';
 import { getTodayMessage } from '../utils/rosaryUtils';
@@ -10,6 +13,9 @@ import { getPrayerIdForStep, getAudioTitleForStep } from '../utils/audioUtils';
 
 // Helper to delay execution
 const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+// Unas 150 palabras por minuto, con un mínimo de 8 segundos.
+const getReadingTime = (text = '') => Math.max(8000, text.split(/\s+/).length * 400);
 
 const Pray = () => {
   const {
@@ -94,6 +100,10 @@ const Pray = () => {
                 nextStep();
               }
             }
+          }, async () => {
+            // Sin audio (archivo que falta o sin red): dejar leer el texto y seguir.
+            await delay(getReadingTime(content?.text));
+            if (isActive) nextStep();
           });
 
           if (!playedCodes) {
@@ -126,6 +136,10 @@ const Pray = () => {
   }, [isAutoMode, isAutoPaused, isFinished, step, currentPrayerId, nextStep, playPrayerAudio]);
   // Important: remove playPrayerAudio from deps if it's not stable (it is wrapped in useCallback)
 
+
+  // Mantener la pantalla encendida durante el rezo automático: si el celular
+  // se bloquea, el avance entre oraciones puede detenerse.
+  useWakeLock(isAutoMode && !isAutoPaused);
 
   // Stop audio when unmounting
   useEffect(() => {
@@ -206,7 +220,9 @@ const Pray = () => {
               {step === 'end' && (
                 <div className="completion-message">
                   <p>{content.text}</p>
-                  <button onClick={resetRosary} className="btn btn-primary mt-4">
+                  <ShareRosary />
+                  <InstallApp />
+                  <button onClick={resetRosary} className="btn btn-secondary w-full">
                     Rezar otro Rosario
                   </button>
                 </div>
@@ -429,6 +445,13 @@ const Pray = () => {
           color: var(--color-primary-dark);
           font-weight: 500;
           font-size: 1.15rem;
+        }
+        .completion-message {
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+          width: 100%;
+          align-items: center;
         }
         .prayer-text p {
           font-size: 1.1rem;

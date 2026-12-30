@@ -18,7 +18,8 @@ export default defineConfig({
         theme_color: '#0052A5',
         background_color: '#F8FAFC',
         display: 'standalone',
-        start_url: '/rosario/',
+        id: '/rosario/',
+        start_url: '/rosario/#/rezar',
         scope: '/rosario/',
         icons: [
           {
