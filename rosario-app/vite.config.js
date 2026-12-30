@@ -32,10 +32,10 @@ export default defineConfig({
             type: 'image/svg+xml'
           },
           {
-            src: 'icon.svg',
+            src: 'icon-maskable.svg',
             sizes: 'any',
             type: 'image/svg+xml',
-            purpose: 'any maskable'
+            purpose: 'maskable'
           }
         ]
       }
