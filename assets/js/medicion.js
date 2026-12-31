@@ -36,17 +36,20 @@
     var caja = document.createElement('div');
     caja.setAttribute('role', 'dialog');
     caja.setAttribute('aria-label', 'Permiso para medir visitas');
-    caja.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:100;max-width:520px;margin:auto;' +
-      'background:#fff;color:#17315e;border:1px solid #dbe6f2;border-radius:12px;padding:14px;' +
-      'box-shadow:0 6px 24px rgba(0,0,0,.18);font:15px/1.4 system-ui,sans-serif';
-    caja.innerHTML = '<p style="margin:0 0 10px">Queremos saber cuántas personas nos visitan, con Google Analytics. ' +
-      '¿Nos das permiso? <a href="/privacidad/#medicion">Más información</a></p>';
-    [['si', 'Aceptar'], ['no', 'No, gracias']].forEach(function (op) {
+    // En el Rosario hay un menú fijo abajo: el aviso va encima para no taparlo.
+    var abajo = location.pathname.indexOf('/rosario') === 0 ? 84 : 8;
+    caja.style.cssText = 'position:fixed;left:8px;right:8px;bottom:' + abajo + 'px;z-index:100;max-width:420px;' +
+      'margin:auto;display:flex;align-items:center;gap:8px;background:#fff;color:#17315e;' +
+      'border:1px solid #dbe6f2;border-radius:10px;padding:8px 10px;box-shadow:0 3px 12px rgba(0,0,0,.15);' +
+      'font:13px/1.35 system-ui,sans-serif';
+    caja.innerHTML = '<span style="flex:1">¿Nos dejas contar tu visita con Google? ' +
+      '<a href="/privacidad/#medicion">Info</a></span>';
+    [['si', 'Sí'], ['no', 'No']].forEach(function (op) {
       var b = document.createElement('button');
       b.type = 'button';
       b.textContent = op[1];
-      b.style.cssText = 'margin-right:8px;padding:9px 16px;border-radius:8px;border:1px solid #245cdb;' +
-        'background:#fff;color:#245cdb;font:600 15px system-ui,sans-serif;cursor:pointer';
+      b.style.cssText = 'min-width:44px;padding:7px 10px;border-radius:8px;border:1px solid #245cdb;' +
+        'background:#fff;color:#245cdb;font:600 13px system-ui,sans-serif;cursor:pointer';
       b.addEventListener('click', function () {
         guardar(op[0]);
         caja.remove();
