@@ -12,6 +12,7 @@ window.addEventListener('beforeinstallprompt', (event) => {
 });
 
 window.addEventListener('appinstalled', () => {
+  window.avmMedir?.('rosario_instalado');
   promptEvent = null;
   notify();
 });

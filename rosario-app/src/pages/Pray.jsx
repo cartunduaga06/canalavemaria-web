@@ -73,6 +73,10 @@ const Pray = () => {
     return getPrayerIdForStep(step);
   }, [step, activeMysterySet, currentMysteryIndex]);
 
+  useEffect(() => {
+    if (isFinished) window.avmMedir?.('rosario_terminado');
+  }, [isFinished]);
+
   // Stop background music when finished
   useEffect(() => {
     if (isFinished && backgroundMusic.isEnabled) {
@@ -241,6 +245,7 @@ const Pray = () => {
               onClick={() => {
                 // Start the first audio inside the user's click gesture so mobile
                 // browsers do not classify it as unsolicited autoplay.
+                window.avmMedir?.('rosario_inicio');
                 handleListenToPrayer();
                 startAutoMode();
               }}
@@ -343,7 +348,13 @@ const Pray = () => {
                   <ChevronLeft /> Anterior
                 </button>
 
-                <button onClick={nextStep} className="btn btn-primary flex-1">
+                <button
+                  onClick={() => {
+                    if (step === 'start') window.avmMedir?.('rosario_inicio');
+                    nextStep();
+                  }}
+                  className="btn btn-primary flex-1"
+                >
                   {step === 'start' ? 'Comenzar' : 'Siguiente'} <ChevronRight />
                 </button>
               </div>
