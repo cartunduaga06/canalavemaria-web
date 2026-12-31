@@ -35,28 +35,34 @@
   function preguntar() {
     var caja = document.createElement('div');
     caja.setAttribute('role', 'dialog');
-    caja.setAttribute('aria-label', 'Permiso para medir visitas');
+    caja.setAttribute('aria-label', 'Aviso de cookies');
     // En el Rosario hay un menú fijo abajo: el aviso va encima para no taparlo.
-    var abajo = location.pathname.indexOf('/rosario') === 0 ? 84 : 8;
-    caja.style.cssText = 'position:fixed;left:8px;right:8px;bottom:' + abajo + 'px;z-index:100;max-width:420px;' +
-      'margin:auto;display:flex;align-items:center;gap:8px;background:#fff;color:#17315e;' +
-      'border:1px solid #dbe6f2;border-radius:10px;padding:8px 10px;box-shadow:0 3px 12px rgba(0,0,0,.15);' +
-      'font:13px/1.35 system-ui,sans-serif';
-    caja.innerHTML = '<span style="flex:1">¿Nos dejas contar tu visita con Google? ' +
-      '<a href="/privacidad/#medicion">Info</a></span>';
-    [['si', 'Sí'], ['no', 'No']].forEach(function (op) {
+    var abajo = location.pathname.indexOf('/rosario') === 0 ? 84 : 12;
+    caja.style.cssText = 'position:fixed;left:12px;right:12px;bottom:' + abajo + 'px;z-index:100;max-width:440px;' +
+      'margin:0 auto;box-sizing:border-box;background:#fff;color:#334155;border:1px solid #dbe6f2;' +
+      'border-radius:14px;padding:14px 16px;box-shadow:0 8px 28px rgba(15,35,70,.18);' +
+      'font:13px/1.45 system-ui,sans-serif;text-align:left';
+    caja.innerHTML = '<strong style="display:block;font-size:15px;color:#17315e;margin-bottom:4px">Usamos cookies</strong>' +
+      '<span>Nos ayudan a saber cuántas personas visitan la página (Google Analytics). ' +
+      '<a href="/privacidad/#medicion" style="color:#245cdb">Política de privacidad</a></span>';
+    var botones = document.createElement('div');
+    botones.style.cssText = 'display:flex;gap:10px;margin-top:12px';
+    [['no', 'Rechazar'], ['si', 'Aceptar']].forEach(function (op) {
       var b = document.createElement('button');
+      var principal = op[0] === 'si';
       b.type = 'button';
       b.textContent = op[1];
-      b.style.cssText = 'min-width:44px;padding:7px 10px;border-radius:8px;border:1px solid #245cdb;' +
-        'background:#fff;color:#245cdb;font:600 13px system-ui,sans-serif;cursor:pointer';
+      b.style.cssText = 'flex:1;padding:9px 12px;border-radius:8px;border:1px solid #245cdb;cursor:pointer;' +
+        'font:600 14px system-ui,sans-serif;background:' + (principal ? '#245cdb' : '#fff') +
+        ';color:' + (principal ? '#fff' : '#245cdb');
       b.addEventListener('click', function () {
         guardar(op[0]);
         caja.remove();
         if (op[0] === 'si') cargar(); else cola.length = 0;
       });
-      caja.appendChild(b);
+      botones.appendChild(b);
     });
+    caja.appendChild(botones);
     document.body.appendChild(caja);
   }
 
