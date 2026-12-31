@@ -6,6 +6,7 @@ const MENSAJE = 'Hoy recé el Rosario y pensé en ti. Puedes rezarlo aquí:';
 
 const ShareRosary = () => {
   const share = async () => {
+    window.avmMedir?.('rosario_compartido');
     if (navigator.share) {
       try {
         await navigator.share({ text: MENSAJE, url: URL_ROSARIO });
