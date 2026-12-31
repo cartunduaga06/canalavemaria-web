@@ -1,7 +1,7 @@
 /* Medición de visitas con Google Analytics 4. No carga nada de Google
    hasta que la persona acepta. Sin ID configurado no hace nada. */
 (function () {
-  var ID = ''; // Pegar aquí el ID de medición (G-XXXXXXXXXX)
+  var ID = 'G-RVX5EEQCBV';
   var CLAVE = 'avm_medicion';
   var activa = false;
   var cola = [];
